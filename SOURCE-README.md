@@ -23,7 +23,7 @@ npm run seed
 npm run dev
 ```
 Edit `backend/.env` and set `MONGO_URI` and a long random `JWT_SECRET`.
-Demo admin: `admin@brightpath.local` / `Admin123!`
+Demo admin account is seeded on first run; see README.md for password setup.
 
 ## 2. Frontend setup
 Open another terminal:

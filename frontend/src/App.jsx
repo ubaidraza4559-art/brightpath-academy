@@ -12,10 +12,10 @@ const nav = [
 const icons = { dashboard:LayoutDashboard, students:Users, teachers:GraduationCap, courses:BookOpen, attendance:ClipboardCheck, fees:Wallet };
 
 function Login() {
-  const [email,setEmail]=useState("admin@brightpath.local"), [password,setPassword]=useState("Admin123!"), [error,setError]=useState(""), [busy,setBusy]=useState(false);
+  const [email,setEmail]=useState(""), [password,setPassword]=useState(""), [error,setError]=useState(""), [busy,setBusy]=useState(false);
   const { login }=useAuth();
   async function submit(e){e.preventDefault();setError("");setBusy(true);try{await login(email,password)}catch(err){setError(err.response?.data?.message||"Unable to sign in")}finally{setBusy(false)}}
-  return <div className="login-wrap"><div className="login-card"><div className="brand-mark"><GraduationCap size={27}/></div><p className="eyebrow">BRIGHTPATH ACADEMY</p><h1>Welcome back</h1><p className="muted">Sign in to manage your tuition institute.</p><form onSubmit={submit}><label>Email address</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/><label>Password</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary full" disabled={busy}>{busy?"Signing in…":"Sign in"}</button>{error&&<p className="error">{error}</p>}</form><div className="demo-note">Demo admin: admin@brightpath.local · Admin123!</div></div></div>
+  return <div className="login-wrap"><div className="login-card"><div className="brand-mark"><GraduationCap size={27}/></div><p className="eyebrow">BRIGHTPATH ACADEMY</p><h1>Welcome back</h1><p className="muted">Sign in to manage your tuition institute.</p><form onSubmit={submit}><label>Email address</label><input type="email" autoComplete="username" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} required/><label>Password</label><input type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary full" disabled={busy}>{busy?"Signing in…":"Sign in"}</button>{error&&<p className="error">{error}</p>}</form></div></div>
 }
 
 function Shell(){

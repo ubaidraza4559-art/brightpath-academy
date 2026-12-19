@@ -16,12 +16,17 @@ sequential admin/teacher use is fine.
 ## Environment variables (Vercel project)
 - `JWT_SECRET` — long random string
 - `BLOB_READ_WRITE_TOKEN` — added automatically when the Blob store is connected
+- `ADMIN_PASSWORD` / `TEACHER_PASSWORD` — initial seed passwords (only used when a fresh database is first seeded; set them before first run)
 
-## Demo accounts (seeded on first run)
-- Admin: admin@brightpath.local / Admin123!
-- Teacher: teacher@brightpath.local / Teacher123!
+## Accounts (seeded on first run)
+- Admin: admin@brightpath.local
+- Teacher: teacher@brightpath.local
+Initial passwords are set via the `ADMIN_PASSWORD` / `TEACHER_PASSWORD`
+environment variables (local development falls back to demo passwords;
+production without env vars generates random ones). Signed-in users can
+change their password via `POST /api/auth/change-password`.
 Seed also creates exactly 2 demo teachers plus demo students, courses,
-attendance and fee records. Change demo passwords before real use.
+attendance and fee records.
 
 ## Roles
 Admin: full access. Teacher: view records, create/edit attendance only,
