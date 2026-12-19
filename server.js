@@ -1,0 +1,10 @@
+import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import app from "./lib/app.js";
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.join(dir, "frontend", "dist");
+app.use(express.static(dist));
+app.get("*", (_req, res) => res.sendFile(path.join(dist, "index.html")));
+const port = process.env.PORT || 5000;
+app.listen(port, () => console.log(`BrightPath Academy running on http://localhost:${port}`));

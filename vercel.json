@@ -1,0 +1,14 @@
+{
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/students", "destination": "/index.html" },
+    { "source": "/teachers", "destination": "/index.html" },
+    { "source": "/courses", "destination": "/index.html" },
+    { "source": "/attendance", "destination": "/index.html" },
+    { "source": "/fees", "destination": "/index.html" }
+  ]
+}
