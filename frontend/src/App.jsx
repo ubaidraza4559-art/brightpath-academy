@@ -11,16 +11,36 @@ const nav = [
 ];
 const icons = { dashboard:LayoutDashboard, students:Users, teachers:GraduationCap, courses:BookOpen, attendance:ClipboardCheck, fees:Wallet };
 
+// BrightPath Academy logo: a gold rising path over an open book,
+// on a navy-to-blue rounded square. Inline SVG so it stays sharp.
+function LogoMark({ size = 42 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="BrightPath Academy logo">
+      <defs>
+        <linearGradient id="bp-logo-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#16283f" />
+          <stop offset="1" stopColor="#3468d7" />
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="12" fill="url(#bp-logo-g)" />
+      <path d="M11 30 C17 30 19 22 25 18.5 C29 16.2 32 14.5 35.5 11.5" fill="none" stroke="#f6b73c" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="37.5" cy="10" r="2.7" fill="#ffd166" />
+      <path d="M9 35.5 C14 33 19.5 33 24 35.8 C28.5 33 34 33 39 35.5 L39 40.5 C34 38 28.5 38 24 40.8 C19.5 38 14 38 9 40.5 Z" fill="#ffffff" />
+      <path d="M24 35.8 L24 40.8" stroke="#3468d7" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Login() {
   const [email,setEmail]=useState(""), [password,setPassword]=useState(""), [error,setError]=useState(""), [busy,setBusy]=useState(false);
   const { login }=useAuth();
   async function submit(e){e.preventDefault();setError("");setBusy(true);try{await login(email,password)}catch(err){setError(err.response?.data?.message||"Unable to sign in")}finally{setBusy(false)}}
-  return <div className="login-wrap"><div className="login-card"><div className="brand-mark"><GraduationCap size={27}/></div><p className="eyebrow">BRIGHTPATH ACADEMY</p><h1>Welcome back</h1><p className="muted">Sign in to manage your tuition institute.</p><form onSubmit={submit}><label>Email address</label><input type="email" autoComplete="username" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} required/><label>Password</label><input type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary full" disabled={busy}>{busy?"Signing in…":"Sign in"}</button>{error&&<p className="error">{error}</p>}</form></div></div>
+  return <div className="login-wrap"><div className="login-card"><div className="brand-mark login-logo"><LogoMark size={56}/></div><p className="eyebrow">BRIGHTPATH ACADEMY</p><h1>Welcome back</h1><p className="muted">Sign in to manage your tuition institute.</p><form onSubmit={submit}><label>Email address</label><input type="email" autoComplete="username" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} required/><label>Password</label><input type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary full" disabled={busy}>{busy?"Signing in…":"Sign in"}</button>{error&&<p className="error">{error}</p>}</form></div></div>
 }
 
 function Shell(){
   const {user,logout}=useAuth(); const [open,setOpen]=useState(false); const navigate=useNavigate();
-  return <div className="app-shell"><aside className={`sidebar ${open?"sidebar-open":""}`}><div className="brand"><div className="brand-mark"><GraduationCap/></div><div><b>BrightPath</b><small>ACADEMY CMS</small></div><button className="mobile-close" onClick={()=>setOpen(false)}><X/></button></div><div className="side-label">WORKSPACE</div><nav>{nav.map(([label,path,key])=>{const Icon=icons[key];return <NavLink end={path==="/"} to={path} key={path} onClick={()=>setOpen(false)} className={({isActive})=>isActive?"nav-link active":"nav-link"}><Icon size={18}/><span>{label}</span></NavLink>})}</nav><div className="sidebar-bottom"><div className="secure"><ShieldCheck size={17}/><span>Secure workspace</span></div><button className="nav-link logout" onClick={()=>{logout();navigate("/login")}}><LogOut size={18}/>Sign out</button></div></aside>{open&&<div className="scrim" onClick={()=>setOpen(false)}/>}<main className="main"><header className="topbar"><button className="mobile-menu" onClick={()=>setOpen(true)}><Menu/></button><div className="crumb">Workspace <span>/</span> Management</div><div className="top-actions"><button className="icon-btn"><Bell size={18}/></button><div className="avatar">{user?.name?.[0]?.toUpperCase()||"B"}</div><div className="user-meta"><b>{user?.name}</b><small>{user?.role}</small></div></div></header><div className="page-wrap"><Routes><Route path="/" element={<Dashboard/>}/>{nav.slice(1).map(([label,path,key])=><Route key={path} path={path} element={<Records resource={key} title={label}/>}/>)}<Route path="*" element={<Navigate to="/" replace/>}/></Routes></div></main></div>
+  return <div className="app-shell"><aside className={`sidebar ${open?"sidebar-open":""}`}><div className="brand"><div className="brand-mark"><LogoMark size={42}/></div><div><b>BrightPath</b><small>ACADEMY CMS</small></div><button className="mobile-close" onClick={()=>setOpen(false)}><X/></button></div><div className="side-label">WORKSPACE</div><nav>{nav.map(([label,path,key])=>{const Icon=icons[key];return <NavLink end={path==="/"} to={path} key={path} onClick={()=>setOpen(false)} className={({isActive})=>isActive?"nav-link active":"nav-link"}><Icon size={18}/><span>{label}</span></NavLink>})}</nav><div className="sidebar-bottom"><div className="secure"><ShieldCheck size={17}/><span>Secure workspace</span></div><button className="nav-link logout" onClick={()=>{logout();navigate("/login")}}><LogOut size={18}/>Sign out</button></div></aside>{open&&<div className="scrim" onClick={()=>setOpen(false)}/>}<main className="main"><header className="topbar"><button className="mobile-menu" onClick={()=>setOpen(true)}><Menu/></button><div className="crumb">Workspace <span>/</span> Management</div><div className="top-actions"><button className="icon-btn"><Bell size={18}/></button><div className="avatar">{user?.name?.[0]?.toUpperCase()||"B"}</div><div className="user-meta"><b>{user?.name}</b><small>{user?.role}</small></div></div></header><div className="page-wrap"><Routes><Route path="/" element={<Dashboard/>}/>{nav.slice(1).map(([label,path,key])=><Route key={path} path={path} element={<Records resource={key} title={label}/>}/>)}<Route path="*" element={<Navigate to="/" replace/>}/></Routes></div></main></div>
 }
 
 function Dashboard(){
